@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>¿Dónde está el premio?</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        background-color: #f0f0f0;
+        padding-top: 50px;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      .game {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      input[type="radio"] {
+        display: none;
+      }
+
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: #4caf50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .box:hover {
+        background-color: #45a049;
+      }
+
+      /* Cuando se selecciona */
+      #opcion1:checked ~ .labels label[for="opcion1"] .box::after {
+        content: "❌";
+      }
+
+      #opcion2:checked ~ .labels label[for="opcion2"] .box::after {
+        content: "🎉";
+      }
+
+      #opcion3:checked ~ .labels label[for="opcion3"] .box::after {
+        content: "❌";
+      }
+
+      .box::after {
+        content: "?";
+      }
+
+      label {
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>¿Dónde está el premio? 🎁</h1>
+    <p>Haz clic en un cuadro para ver si ganas.</p>
+
+    <div class="game">
+      <input type="radio" name="game" id="opcion1" />
+      <input type="radio" name="game" id="opcion2" />
+      <input type="radio" name="game" id="opcion3" />
+
+      <div class="labels">
+        <label for="opcion1"><div class="box"></div></label>
+        <label for="opcion2"><div class="box"></div></label>
+        <label for="opcion3"><div class="box"></div></label>
+      </div>
+    </div>
+  </body>
+</html>
